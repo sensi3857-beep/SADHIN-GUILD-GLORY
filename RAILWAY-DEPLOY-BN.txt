@@ -1,0 +1,19 @@
+Sadhin Guild Glory — Railway Deployment
+================================
+
+1. Railway-তে New Project > Deploy from GitHub Repo নির্বাচন করুন এবং এই ZIP-এর ফাইলগুলো GitHub repository-তে upload করুন।
+2. Railway service-এর Variables-এ যোগ করুন:
+   DATA_DIR=/data
+   ADMIN_PASSWORD=নিজের_শক্তিশালী_অ্যাডমিন_পাসওয়ার্ড
+   PORT Railway নিজে সরবরাহ করে; আলাদা করে সেট করবেন না।
+3. Railway service-এ একটি Volume যোগ করে Mount Path দিন: /data
+   users.json, teams, accounts/cache এবং অন্যান্য JSON ডেটা এই Volume-এ থাকবে। Volume ছাড়া redeploy/restart-এর পর JSON ডেটা হারাতে পারে।
+4. Start Command: python app.py (railway.json/Procfile-এ সেট করা আছে)।
+5. Deploy শেষে Railway-এর generated domain খুলে /login অথবা root URL পরীক্ষা করুন।
+
+গুরুত্বপূর্ণ সীমাবদ্ধতা
+----------------------
+- এই প্রজেক্টের account/team data JSON file-এ থাকে। Railway Volume আবশ্যক; এটি relational database নয়।
+- Runtime dependency install এবং import/syntax checks করা হয়েছে; বাহ্যিক game service/API-এর live response এখানে যাচাই করা যায়নি।
+- Public launch-এর আগে ADMIN_PASSWORD অবশ্যই পরিবর্তন করুন এবং Railway logs-এ secrets প্রকাশ করবেন না।
+- Single replica ব্যবহার করুন, কারণ বর্তমান JSON storage এবং in-memory bot state multi-replica safe নয়।
